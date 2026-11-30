@@ -42,6 +42,11 @@ class TestMyMath(unittest.TestCase):
         self.assertFalse(my_math.estPremier(4))
         self.assertFalse(my_math.estPremier(9))
         self.assertRaises(AssertionError, my_math.estPremier,0)
+    
+    def test_nbFois(self):
+        self.assertEqual(5,my_math.nbFois(1.0,0.2))
+        self.assertEqual(3,my_math.nbFois(1.2,0.4))
+        self.assertEqual(3,my_math.nbFois(1.0,0.3))
         
 if __name__ == "__main__":
     unittest.main()

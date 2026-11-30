@@ -68,6 +68,17 @@ def estPremier(n:int) -> bool:
     return premier
 
 
+def nbFois(s:float, dec:float) -> int:
+    ''' nombre de fois qu'on peut retirer dec de s'''
+    cpt = 0
+    epsilon = 0.0000001
+    while  s > dec - epsilon:
+        cpt = cpt + 1
+        s = s - dec
+        print(s)
+    return cpt
+
+
 if __name__ == "__main__":
-    print(nombreOr(0.001))
+    print(nbFois(1.0, 0.2))
     

@@ -56,5 +56,11 @@ public class TestMyMath {
 			assertFalse(MyMath.estPremier(10));
 			assertThrows(AssertionError.class, () -> MyMath.estPremier(1));
 		}
+		@Test
+		void testNombreReel() {
+			assertEquals(5, MyMath.nbFois(1.0, 0.2));
+			assertEquals(3, MyMath.nbFois(1.2,0.4));
+			assertEquals(3, MyMath.nbFois(1.0,0.3));
+		}
 	
 }

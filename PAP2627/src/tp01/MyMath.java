@@ -102,12 +102,33 @@ public class MyMath {
 		return premier;
 	}
 
+	/**
+	 * Programme exemple pour gérer les tests des nombres réels
+	 * @param s une somme
+	 * @param dec un décrément
+	 * @return nombre de fois qu'on peut retirer le décrément de la somme
+	 */
+	public static int nbFois(double s, double dec) {
+		assert s>=0 && dec>=0:"s et dec doivent être positif";
+		final double EPSILON = 0.000001;
+		int cpt = 0;
+		while (s > dec - EPSILON) {
+			s = s - dec;
+			cpt++;
+			System.out.println(s);
+		}
+		return cpt;
+	}
+
 	public static void main(String[] args) {
 
 		/*	for (int i = 0; i < 31; i++)
 				System.out.println(i + "!  ==> " + MyMath.fact(i));
 		*/
-		System.out.println(nombreOr(-0.01));
+		System.out.println(nbFois(1.0, 0.2));
+		System.out.println(nbFois(1.2, 0.4));
+		System.out.println(1.0 - 0.4 - 0.4);
+		System.out.println(1.0 - 0.2 - 0.2 - 0.2 - 0.2);
 	}
 
 }
