@@ -3,8 +3,21 @@ import my_bool
 
 
 class TestMyBool(unittest.TestCase):
-    def test_estPair(self):
-        self.assertTrue(my_bool.estPair(0))
+    def test_estMajuscule(self):
+        self.assertTrue(my_bool.estMajuscule('B'))
+        self.assertFalse(my_bool.estMajuscule('b'))
+        
+    def test_nbBitV1(self):
+        self.assertEqual(2,my_bool.nbBitsV1(3))
+        self.assertEqual(1,my_bool.nbBitsV1(32))
+        self.assertEqual(1,my_bool.nbBitsV1(-1))
+        self.assertEqual(2,my_bool.nbBitsV1(-22))
+        self.assertEqual(1,my_bool.nbBitsV1(-28))
+    
+    def test_nbBitV2(self):
+        self.assertEqual(2,my_bool.nbBitsV2(3))
+        self.assertEqual(1,my_bool.nbBitsV2(32))
+        
         
 if __name__ == "__main__":
     unittest.main()

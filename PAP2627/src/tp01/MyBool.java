@@ -57,7 +57,81 @@ public class MyBool {
 		afficheCode7Segment(code);
 	}
 
+	/**
+	 * Indique si une lettre est une majuscule
+	 * @param lettre
+	 * @return
+	 */
+	public static boolean estMajuscule(char lettre) {
+		return (lettre & 32) == 0;
+	}
+
+	/**
+	 * Compte le nombre de bits à 1
+	 * @param n
+	 * @return
+	 */
+	public static byte nbBitsV1(int n) {
+		byte cpt = 0;
+		int masque = 1;
+		for (int i = 1; i <= Integer.SIZE; i++) {
+			if ((n & masque) != 0)
+				cpt++;
+			masque = masque << 1;
+		}
+		return cpt;
+	}
+
+	/**
+	 * Compte le nombre de bits à 1 (sans modifier n)
+	 * @param n
+	 * @return
+	 */
+	public static byte nbBitsV2(int n) {
+		byte cpt = 0;
+		int m1 = 1;
+		int m2 = -1;//Tous les bits à 1
+		while ((n & m2) != 0) {
+			if ((n & m1) != 0)
+				cpt++;
+			m1 = m1 << 1;
+			m2 = m2 << 1;
+		}
+		return cpt;
+	}
+
+	/**
+	 * Compte le nombre de bits à 1 (modif de n)
+	 * @param n
+	 * @return
+	 */
+	public static byte nbBitsV3(int n) {
+		byte cpt = 0;
+		while (n != 0) {
+			if ((n & 1) != 0)
+				cpt++;
+			n = n >>> 1;//injecte des 0!
+		}
+		return cpt;
+	}
+
+	/**
+	 * Représentation de l'entier(non signé) en hexadécimal
+	 * sous forme d'une chaîne de caractères 
+	 * @param n un nombre entier positif
+	 * @return 
+	 */
+	public static String convertToHex(int n) {
+		String res = "";
+		//TODO
+		return res;
+	}
+
 	public static void main(String[] args) {
-		MyBool.affiche((byte) 3);
+		String res = "0x0";
+		char c1 = 11 + 55;
+		char c2 = 5 + 48;
+		res = res + c2 + c1;
+		System.out.println(res);
 	}
 }
