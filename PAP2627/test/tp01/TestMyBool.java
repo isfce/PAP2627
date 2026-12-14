@@ -37,4 +37,33 @@ public class TestMyBool {
 		assertEquals(1, MyBool.nbBitsV3(1));
 	}
 
+	@Test
+	public void testConvertToHex() {
+		assertEquals("0x0", MyBool.convertToHex(0));
+		assertEquals("0xFFFFFFFF", MyBool.convertToHex(-1));
+		assertEquals("0xABCDEF12", MyBool.convertToHex(0xABCDEF12));
+
+	}
+
+	@Test
+	public void testUtf8_1() {
+		assertEquals(1, MyBool.nbBytesUtf8('a'));
+		assertEquals(2, MyBool.nbBytesUtf8('é'));
+		assertEquals(3, MyBool.nbBytesUtf8('€'));
+	}
+
+	@Test
+	public void testUtf8_2() {
+		assertEquals(1, MyBool.nbBytesUtf8_V2('a'));
+		assertEquals(2, MyBool.nbBytesUtf8_V2('é'));
+		assertEquals(3, MyBool.nbBytesUtf8_V2('€'));
+	}
+
+	@Test
+	public void testDecodeUtf8() {
+		assertEquals(65, MyBool.decodeUtf8(65));
+		assertEquals(0x20AC, MyBool.decodeUtf8(0xE282AC));
+		assertEquals(224, MyBool.decodeUtf8(0b1100001110100000));
+	}
+
 }

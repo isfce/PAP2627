@@ -1,6 +1,8 @@
 package tp01;
 
 public class MyBool {
+	final static char[] tHex = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' };
+
 	final static byte S0 = 1;
 	final static byte S1 = 2;
 	final static byte S2 = 4;
@@ -116,22 +118,89 @@ public class MyBool {
 	}
 
 	/**
-	 * Représentation de l'entier(non signé) en hexadécimal
-	 * sous forme d'une chaîne de caractères 
-	 * @param n un nombre entier positif
-	 * @return 
+	 * Génere une chaîne de caractères avec la représentation hexa de n (non signé)
+	 * @param n
+	 * @return
 	 */
 	public static String convertToHex(int n) {
+		if (n == 0)
+			return "0x0";
 		String res = "";
-		//TODO
+		int v;
+		char l;
+		while (n != 0) {
+			v = n & 0xf;//extraction des 4 bits de droite
+			//conversion vers le caractère 0..F		
+			l = (char) (v < 10 ? (v + 48) : (v + 55));
+			//ajuste le resultat
+			res = l + res;
+			n = n >>> 4; //décalage classique
+		}
+		return "0x" + res;
+	}
+
+	/**
+	 * Génere une chaîne de caractères avec la représentation hexa de n (non signé)
+	 * @param n
+	 * @return
+	 */
+	public static String convertToHexV2(int n) {
+		if (n == 0)
+			return "0x0";
+		String res = "";
+		while (n != 0) {
+			res = tHex[n & 0xf] + res;
+			n = n >>> 4;
+		}
+		return "0x" + res;
+	}
+
+	/**
+	 * Indique le nombre de bytes nécessaire pour coder le caractère en UTF8
+	 * @param c
+	 * @return 1,2,3
+	 */
+	public static byte nbBytesUtf8(char c) {
+		byte res = 3;
+		if ((c & 0xff80) == 0)
+			res = 1;
+		else if ((c & 0xf800) == 0)
+			res = 2;
 		return res;
 	}
 
+	/**
+	 * Indique le nombre de bytes nécessaire pour coder le caractère en UTF8
+	 * @param c
+	 * @return 1,2,3
+	 */
+	public static byte nbBytesUtf8_V2(Character c) {
+		return switch (c) {
+		case Character _ when ((c & 0xff80) == 0) -> 1;
+		case Character _ when ((c & 0xf800) == 0) -> 2;
+		default -> 3;
+		};
+	}
+
+	/**
+	 * decode un code uft8 (sur 32bits) vers son code unicode(16)
+	 * @param n
+	 * @return
+	 */
+	public static short decodeUtf8(int n) {
+		int res;
+		if ((n & 0xff80) == 0)
+			res = n;
+		else if ((n & 0xf800) == 0)
+			res = n & 0x3f | (n & 0x1f00) >> 2;
+		else
+			res = n & 0x3f | (n & 0x3f00) >> 2 | (n & 0xf0000) >> 4;
+
+		return (short) res;
+	}
+
 	public static void main(String[] args) {
-		String res = "0x0";
-		char c1 = 11 + 55;
-		char c2 = 5 + 48;
-		res = res + c2 + c1;
-		System.out.println(res);
+		String s = MyBool.convertToHex(-1);
+		System.out.println(s);
 	}
 }

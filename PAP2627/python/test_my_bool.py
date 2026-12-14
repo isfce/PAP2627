@@ -17,6 +17,11 @@ class TestMyBool(unittest.TestCase):
     def test_nbBitV2(self):
         self.assertEqual(2,my_bool.nbBitsV2(3))
         self.assertEqual(1,my_bool.nbBitsV2(32))
+    
+    def test_convertToHex(self):
+        self.assertEqual("0x0",my_bool.convertToHex(0))
+        self.assertEqual("0xA",my_bool.convertToHex(10))
+        self.assertEqual("0xFEDCBA9876543210",my_bool.convertToHex(0xFEDCBA9876543210))
         
         
 if __name__ == "__main__":
